@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="referrer" content="no-referrer">
+<meta property="og:title" content="Notas">
+<meta property="og:description" content="Toca para abrirlo en la app.">
+<title>Notas</title>
+<style>
+  :root { color-scheme: light dark; --soft: #5b5e6b; --accent: #3346d8; --on-accent: #fff; }
+  @media (prefers-color-scheme: dark) { :root { --soft: #b4b7c4; --accent: #b9c3ff; --on-accent: #14206e; } }
+  body { font: 18px/1.5 system-ui, sans-serif; max-width: 26rem; margin: 0 auto; padding: 3rem 1.25rem; }
+  h1 { font-size: 1.9rem; line-height: 1.2; margin: 0 0 .75rem; }
+  h2 { font-size: 1.1rem; margin: 2.5rem 0 .5rem; }
+  p, li { color: var(--soft); }
+  ol { padding-left: 1.25rem; }
+  .open { display: block; text-align: center; padding: 1rem; border-radius: 2rem; background: var(--accent); color: var(--on-accent); font-weight: 600; text-decoration: none; margin-top: 1.5rem; }
+  [hidden] { display: none; }
+</style>
+</head>
+<body>
+<main>
+  <div id="invitation" hidden>
+    <h1>Te han invitado en Notas</h1>
+    <p>Abre la app para ver lo que te comparten.</p>
+    <a class="open" href="#">Abrir en Notas</a>
+    <h2>¿Aún no tienes la app?</h2>
+    <ol>
+      <li>Pide la app a quien te ha invitado e instálala. Solo funciona en Android.</li>
+      <li>Vuelve a tocar el enlace de la invitación.</li>
+      <li>Entra con tu cuenta de Google.</li>
+    </ol>
+  </div>
+  <div id="reminder" hidden>
+    <h1>Un recordatorio de Notas</h1>
+    <p>Se abre en el móvil donde tienes la app. En un ordenador no se puede ver.</p>
+    <a class="open" href="#">Abrir en Notas</a>
+  </div>
+  <div id="broken">
+    <h1>Notas</h1>
+    <p>A este enlace le falta una parte. Si es una invitación, pide que te la envíen de nuevo.</p>
+  </div>
+</main>
+<script>
+  // Lo que va detrás de la almohadilla no sale del navegador: ni esta página ni su servidor lo reciben.
+  function show() {
+    const what = location.hash.slice(1).toLowerCase();
+    const reminder = /^r=([0-9a-f]{8}(?:-[0-9a-f]{4}){3}-[0-9a-f]{12})$/.exec(what)?.[1];
+    const invitation = /^[0-9a-f]{32}$/.test(what) ? what : null;
+    const seen = reminder ? "reminder" : invitation ? "invitation" : "broken";
+    for (const id of ["reminder", "invitation", "broken"]) document.getElementById(id).hidden = id !== seen;
+    const path = reminder ? `recordatorio/${reminder}` : `unirse/${invitation}`;
+    if (seen !== "broken") document.querySelector(`#${seen} .open`).href = `intent://${path}#Intent;scheme=notas;package=com.cfdez11.taskmanager;end`;
+  }
+  addEventListener("hashchange", show);
+  show();
+</script>
+</body>
+</html>
