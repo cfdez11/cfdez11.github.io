@@ -1,0 +1,10 @@
+[
+  {
+    "relation": ["delegate_permission/common.handle_all_urls"],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "com.cfdez11.taskmanager",
+      "sha256_cert_fingerprints": ["81:B4:21:56:40:85:BE:7D:DB:7D:22:B1:EE:10:64:6A:C8:63:CA:CE:C2:87:53:44:61:DE:9B:C3:5F:23:F1:CE"]
+    }
+  }
+]
